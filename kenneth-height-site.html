@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenneth · Height Report</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #f4f1ec;
+  --surface: #faf8f5;
+  --card: #ffffff;
+  --border: #e2ddd6;
+  --text: #1a1714;
+  --sub: #8a8278;
+  --green: #2c5f47;
+  --green-light: #e8f2ed;
+  --amber: #9b5215;
+  --amber-light: #f5ede3;
+  --blue: #1e3a5f;
+  --blue-light: #e5ecf5;
+  --red: #8b2020;
+  --red-light: #f5e5e5;
+  --line: #ede9e2;
+  --nav-h: 56px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(244,241,236,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 0;
+}
+
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-right: auto;
+  color: var(--text);
+}
+
+.nav-logo span { color: var(--green); font-style: italic; }
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-tab:hover { background: var(--line); color: var(--text); }
+.nav-tab.active { background: var(--text); color: var(--bg); }
+
+/* ── PAGES ── */
+.page { display: none; padding: 28px 20px 60px; max-width: 540px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  padding: 36px 0 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.hero-kicker {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+
+.hero-title em { font-style: italic; color: var(--green); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-stat {
+  background: var(--card);
+  padding: 16px 14px;
+}
+
+.hs-label {
+  font-size: 0.5rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-bottom: 5px;
+}
+
+.hs-val {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+}
+
+.hs-sub {
+  font-size: 0.5rem;
+  color: var(--sub);
+  margin-top: 4px;
+}
+
+/* ── SECTION ── */
+.sec { margin-bottom: 28px; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sec-label {
+  font-size: 0.52rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+
+.sec-note {
+  font-size: 0.5rem;
+  color: var(--sub);
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.card + .card { margin-top: 8px; }
+
+/* ── SCENARIO CARDS ── */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.sc:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+
+.sc::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 12px 12px 0 0;
+}
+
+.sc-a::after { background: var(--green); }
+.sc-b::after { background: var(--amber); }
+
+.sc-tag {
+  font-size: 0.48rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sub);
+  margin-bottom: 8px;
+}
+
+.sc-val {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.sc-a .sc-val { color: var(--green); }
+.sc-b .sc-val { color: var(--amber); }
+
+.sc-desc {
+  font-size: 0.55rem;
+  color: var(--sub);
+  line-height: 1.6;
+}
+
+/* ── CHART ── */
+.chart-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 16px 16px;
+}
+
+.chart-area {
+  position: relative;
+  height: 200px;
+  margin-bottom: 8px;
+}
+
+.chart-bars {
+  position: absolute;
+  inset: 0 0 28px 32px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.chart-yaxis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 28px;
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.y-tick {
+  font-size: 0.45rem;
+  color: var(--sub);
+  text-align: right;
+  padding-right: 4px;
+  line-height: 1;
+}
+
+.chart-gridlines {
+  position: absolute;
+  inset: 0 0 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gridline {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+}
+
+.bcol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+}
+
+.binner {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+}
+
+.b {
+  border-radius: 3px 3px 1px 1px;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s cubic-bezier(0.16,1,0.3,1);
+  flex-shrink: 0;
+}
+
+.b-rec  { background: #ccc8c0; width: 78%; }
+.b-now  { background: var(--blue); width: 78%; }
+.b-a    { background: var(--green); opacity: 0.85; width: 46%; }
+.b-b    { background: var(--amber); opacity: 0.7; width: 46%; }
+
+.b-top {
+  position: absolute;
+  top: -13px;
+  font-size: 0.44rem;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.b-top.c-now { color: var(--blue); font-weight: 500; }
+
+.b-bot {
+  position: absolute;
+  bottom: -20px;
+  font-size: 0.46rem;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.b-bot.c-now { color: var(--blue); font-weight: 500; }
+.b-bot.c-peak { color: var(--green); }
+
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.48rem;
+  color: var(--sub);
+}
+
+.leg-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── TIMELINE (recorded) ── */
+.timeline { display: flex; flex-direction: column; }
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.tl-row:last-child { border-bottom: none; }
+
+.tl-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.tl-dot.is-now { background: var(--blue); box-shadow: 0 0 0 3px var(--blue-light); }
+.tl-dot.is-rec { background: var(--text); }
+
+.tl-date {
+  font-size: 0.55rem;
+  color: var(--sub);
+  min-width: 72px;
+}
+
+.tl-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.tl-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--text);
+  transition: width 0.8s ease;
+}
+
+.tl-bar-fill.now-fill { background: var(--blue); }
+
+.tl-cm {
+  font-size: 0.72rem;
+  font-weight: 500;
+  min-width: 52px;
+  text-align: right;
+}
+
+.tl-gain {
+  font-size: 0.52rem;
+  color: var(--green);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ── TABLE ── */
+.proj-table { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+
+.pt-head {
+  display: grid;
+  grid-template-columns: 44px 44px 1fr 56px 56px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+  font-size: 0.48rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sub);
+}
+
+.pt-row {
+  display: grid;
+  grid-template-columns: 44px 44px 1fr 56px 56px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+  align-items: center;
+  transition: background 0.1s;
+}
+
+.pt-row:last-child { border-bottom: none; }
+.pt-row:hover { background: var(--bg); }
+.pt-row.now-r { background: var(--blue-light); }
+.pt-row.peak-r { background: var(--green-light); }
+
+.pt-age {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pt-row.now-r .pt-age { color: var(--blue); }
+.pt-row.peak-r .pt-age { color: var(--green); }
+
+.pt-year { font-size: 0.58rem; color: var(--sub); }
+
+.pt-prog { }
+.prog-t { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.prog-f { height: 100%; border-radius: 99px; }
+.pf-rec { background: #ccc8c0; }
+.pf-now { background: var(--blue); }
+.pf-fut { background: var(--green); }
+
+.pt-a { font-size: 0.68rem; font-weight: 500; text-align: right; }
+.pt-b { font-size: 0.65rem; text-align: right; color: var(--sub); }
+.pt-row.now-r .pt-a, .pt-row.now-r .pt-b { color: var(--blue); }
+.pt-row.peak-r .pt-a { color: var(--green); }
+
+.badge {
+  display: inline-block;
+  font-size: 0.4rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+.badge-now  { background: var(--blue-light); color: var(--blue); }
+.badge-peak { background: var(--green-light); color: var(--green); }
+
+/* ── HABIT BARS ── */
+.habit-list { display: flex; flex-direction: column; gap: 12px; }
+
+.h-row { display: grid; grid-template-columns: 110px 1fr 48px; align-items: center; gap: 10px; }
+
+.h-name { font-size: 0.54rem; letter-spacing: 0.5px; color: var(--sub); text-transform: uppercase; }
+
+.h-track { height: 5px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.h-fill { height: 100%; border-radius: 99px; }
+.hf-g { background: var(--green); }
+.hf-a { background: var(--amber); }
+.hf-r { background: var(--red); }
+
+.h-score { font-size: 0.6rem; font-weight: 500; text-align: right; }
+.c-g { color: var(--green); }
+.c-a { color: var(--amber); }
+.c-r { color: var(--red); }
+
+/* ── MED GRID ── */
+.med-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.med-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+
+.med-k { font-size: 0.48rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+.med-v { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 400; line-height: 1; margin-bottom: 4px; }
+.med-s { font-size: 0.48rem; color: var(--green); }
+
+/* ── BODY STATS ── */
+.body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.body-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.body-k { font-size: 0.48rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+.body-v { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 400; line-height: 1; }
+.body-s { font-size: 0.5rem; color: var(--sub); margin-top: 4px; }
+
+/* ── PROTEIN GUIDE ── */
+.protein-target {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 18px;
+  margin-bottom: 8px;
+}
+
+.pt-number {
+  font-family: 'Fraunces', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pt-label { font-size: 0.55rem; color: var(--sub); text-transform: uppercase; letter-spacing: 1.5px; }
+
+.food-list { display: flex; flex-direction: column; gap: 2px; }
+
+.food-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 44px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+
+.food-row:last-child { border-bottom: none; }
+
+.food-name { font-size: 0.6rem; color: var(--text); }
+.food-amt  { font-size: 0.55rem; color: var(--sub); }
+.food-g    { font-size: 0.65rem; font-weight: 500; text-align: right; color: var(--green); }
+
+/* ── PUBERTY ── */
+.tanner-bar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.tanner-seg {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.tanner-seg.done { background: var(--green); }
+.tanner-seg.active { background: var(--amber); animation: blink 2s ease infinite; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.tanner-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.48rem;
+  color: var(--sub);
+  margin-bottom: 14px;
+}
+
+.tanner-labels .t-active { color: var(--amber); font-weight: 500; }
+
+/* ── PHASE TIMELINE ── */
+.phase-list { display: flex; flex-direction: column; gap: 0; }
+
+.phase-row {
+  display: grid;
+  grid-template-columns: 80px 8px 1fr;
+  gap: 12px;
+  align-items: stretch;
+  min-height: 52px;
+}
+
+.phase-time { font-size: 0.52rem; color: var(--sub); padding-top: 2px; text-align: right; }
+
+.phase-line-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.phase-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.phase-dot.active { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-light); }
+.phase-dot.done   { background: var(--green); }
+.phase-dot.future { background: var(--border); }
+
+.phase-connector {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 3px;
+}
+
+.phase-content { padding-bottom: 20px; }
+
+.phase-title {
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.phase-row.active-phase .phase-title { color: var(--amber); }
+.phase-row.done-phase .phase-title { color: var(--sub); }
+
+.phase-desc { font-size: 0.55rem; color: var(--sub); line-height: 1.7; }
+
+/* ── NOTE ── */
+.note {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: 4px 12px 12px 4px;
+  padding: 14px 16px;
+  font-size: 0.55rem;
+  color: var(--sub);
+  line-height: 1.9;
+}
+
+.note .hl  { color: var(--amber); }
+.note .hlg { color: var(--green); }
+
+/* ── STAGGER ANIMATION ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">K<span>.</span>Height</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('overview')">Overview</button>
+    <button class="nav-tab" onclick="switchPage('growth')">Growth</button>
+    <button class="nav-tab" onclick="switchPage('body')">Body</button>
+    <button class="nav-tab" onclick="switchPage('nutrition')">Nutrition</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ PAGE: OVERVIEW ══════════════════════════════ -->
+<div class="page active" id="page-overview">
+
+  <div class="hero">
+    <div class="hero-kicker">Personal Growth Report · April 2026</div>
+    <div class="hero-title">Kenneth's<br><em>Height Journey</em></div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hs-label">Current</div>
+        <div class="hs-val">153.5</div>
+        <div class="hs-sub">cm · morning</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-label">Adult Target</div>
+        <div class="hs-val">175–177</div>
+        <div class="hs-sub">cm optimized</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-label">Still to Grow</div>
+        <div class="hs-val">~23</div>
+        <div class="hs-sub">cm remaining</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-label">Adult Height Scenarios</div>
+    </div>
+    <div class="scenario-grid">
+      <div class="sc sc-a">
+        <div class="sc-tag">Scenario A · Optimized</div>
+        <div class="sc-val">175–177</div>
+        <div class="sc-desc">Fix protein intake. Maintain current sleep, sport, and sugar discipline.</div>
+      </div>
+      <div class="sc sc-b">
+        <div class="sc-tag">Scenario B · Current</div>
+        <div class="sc-val">172–174</div>
+        <div class="sc-desc">No significant habit changes. Still a solid outcome.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="sec">
+    <div class="sec-head">
+      <div class="sec-label">Growth Curve</div>
+      <div class="sec-note">Ages 11–19</div>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-area">
+        <div class="chart-yaxis" id="yaxis"></div>
+        <div class="chart-gridlines" id="gridlines"></div>
+        <div class="chart-bars" id="chart"></div>
+      </div>
+      <div class="chart-legend">
+        <div class="leg"><div class="leg-dot" style="background:#ccc8c0"></div>Recorded</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div>Current</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--green);opacity:0.85"></div>Scenario A</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--amber);opacity:0.7"></div>Scenario B</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENETIC -->
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Genetic Reference</div></div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="med-k">Mid-Parental Formula</div>
+          <div style="font-family:'Fraunces',serif;font-size:1.4rem;color:var(--green)">174 cm</div>
+          <div style="font-size:0.5rem;color:var(--sub);margin-top:4px">Mom 157 · Dad 173</div>
+        </div>
+        <div>
+          <div class="med-k">Shane (Half-Brother)</div>
+          <div style="font-family:'Fraunces',serif;font-size:1.4rem;color:var(--green)">176 cm</div>
+          <div style="font-size:0.5rem;color:var(--sub);margin-top:4px">Same father · Norway · Best reference</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HABIT SCORES -->
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Habit Score</div></div>
+    <div class="card">
+      <div class="habit-list" id="habit-overview"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ PAGE: GROWTH ══════════════════════════════ -->
+<div class="page" id="page-growth">
+
+  <div style="padding-top:28px" class="sec">
+    <div class="sec-head"><div class="sec-label">Recorded Measurements</div></div>
+    <div class="card">
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Projection Table</div></div>
+    <div class="proj-table">
+      <div class="pt-head">
+        <div>Age</div>
+        <div>Year</div>
+        <div>Progress</div>
+        <div style="text-align:right">Opt.</div>
+        <div style="text-align:right">Now</div>
+      </div>
+      <div id="proj-table"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Puberty Stage</div></div>
+    <div class="card">
+      <div class="tanner-bar">
+        <div class="tanner-seg done"></div>
+        <div class="tanner-seg done"></div>
+        <div class="tanner-seg active"></div>
+        <div class="tanner-seg"></div>
+        <div class="tanner-seg"></div>
+      </div>
+      <div class="tanner-labels">
+        <span>1</span><span>2</span><span class="t-active">3 — You</span><span>4</span><span>5</span>
+      </div>
+      <div style="font-size:0.58rem;color:var(--sub);line-height:1.8">
+        Voice cracking, larger hands/feet, light body hair = <strong style="color:var(--amber)">Tanner Stage 2–3.</strong><br>
+        Testosterone ~8 nmol/L confirms puberty is early-stage.<br>
+        Peak Height Velocity has <strong style="color:var(--text)">not yet arrived.</strong> Your main growth window is ahead.
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Growth Phases</div></div>
+    <div class="card">
+      <div class="phase-list" id="phases"></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="hlg">Bone age = 13</span> — no early plate closure risk.<br>
+    Growth rate Aug 2025 → Apr 2026: <span class="hl">+7.5 cm in 8 months (~11 cm/year).</span><br>
+    You have already entered PHV. The peak has not yet come.<br>
+    Growth plates close around age 17–19. Minimum 4 years of active growth remaining.
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ PAGE: BODY ══════════════════════════════ -->
+<div class="page" id="page-body">
+
+  <div style="padding-top:28px" class="sec">
+    <div class="sec-head"><div class="sec-label">Body Composition</div></div>
+    <div class="body-grid">
+      <div class="body-card">
+        <div class="body-k">Weight</div>
+        <div class="body-v">43.5</div>
+        <div class="body-s">kg</div>
+      </div>
+      <div class="body-card">
+        <div class="body-k">Height (AM)</div>
+        <div class="body-v">153.5</div>
+        <div class="body-s">cm · morning measure</div>
+      </div>
+      <div class="body-card">
+        <div class="body-k">Body Fat</div>
+        <div class="body-v" style="color:var(--green)">10–11%</div>
+        <div class="body-s">Athletic range</div>
+      </div>
+      <div class="body-card">
+        <div class="body-k">Lean Mass</div>
+        <div class="body-v">~39</div>
+        <div class="body-s">kg estimated</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Body Fat Context</div></div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:8px;" id="bf-bars"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Medical Baseline</div></div>
+    <div class="med-grid">
+      <div class="med-card">
+        <div class="med-k">Bone Age</div>
+        <div class="med-v">13 yrs</div>
+        <div class="med-s">On schedule</div>
+      </div>
+      <div class="med-card">
+        <div class="med-k">Blood / Iron</div>
+        <div class="med-v">Normal</div>
+        <div class="med-s">No deficiency</div>
+      </div>
+      <div class="med-card">
+        <div class="med-k">Testosterone</div>
+        <div class="med-v">~8 T</div>
+        <div class="med-s">Early puberty</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Physical Habits</div></div>
+    <div class="card">
+      <div class="habit-list">
+        <div class="h-row"><div class="h-name">Sport frequency</div><div class="h-track"><div class="h-fill hf-g" style="width:95%"></div></div><div class="h-score c-g">6–7×/wk</div></div>
+        <div class="h-row"><div class="h-name">Eye rolling (AM)</div><div class="h-track"><div class="h-fill hf-g" style="width:80%"></div></div><div class="h-score c-g">Daily</div></div>
+        <div class="h-row"><div class="h-name">Tongue posture</div><div class="h-track"><div class="h-fill hf-g" style="width:80%"></div></div><div class="h-score c-g">Palate</div></div>
+        <div class="h-row"><div class="h-name">Leg strength</div><div class="h-track"><div class="h-fill hf-g" style="width:100%"></div></div><div class="h-score c-g">500 squats</div></div>
+        <div class="h-row"><div class="h-name">Flexibility</div><div class="h-track"><div class="h-fill hf-g" style="width:90%"></div></div><div class="h-score c-g">Very high</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    At 10–11% body fat and 40 kg, you have minimal reserve.<br>
+    During PHV your body builds bone and muscle simultaneously at high speed.<br>
+    <span class="hl">Running lean means protein must be deliberate — not occasional.</span>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ PAGE: NUTRITION ══════════════════════════════ -->
+<div class="page" id="page-nutrition">
+
+  <div style="padding-top:28px" class="sec">
+    <div class="sec-head"><div class="sec-label">Daily Protein Target</div></div>
+    <div class="protein-target">
+      <div class="pt-number">60–65g</div>
+      <div class="pt-label">per day · 1.5g per kg bodyweight · active male</div>
+    </div>
+    <div class="card">
+      <div style="font-size:0.55rem;color:var(--sub);margin-bottom:14px;line-height:1.8">
+        You already get <strong style="color:var(--green)">~25–35g</strong> from 3–5 glasses of milk daily.<br>
+        You need <strong style="color:var(--amber)">~25–35g more</strong> from one real protein source per day.
+      </div>
+      <div class="food-list" id="food-list"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Simple Daily Plan</div></div>
+    <div class="card">
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:grid;grid-template-columns:60px 1fr 44px;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;align-items:center">
+          <div style="font-size:0.5rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px">Morning</div>
+          <div style="font-size:0.6rem">2 eggs + 1 glass milk</div>
+          <div style="font-size:0.62rem;font-weight:500;color:var(--green);text-align:right">~19g</div>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 44px;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;align-items:center">
+          <div style="font-size:0.5rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px">Midday</div>
+          <div style="font-size:0.6rem">1 glass milk</div>
+          <div style="font-size:0.62rem;font-weight:500;color:var(--green);text-align:right">~7g</div>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 44px;padding:10px 0;border-bottom:1px solid var(--line);gap:10px;align-items:center">
+          <div style="font-size:0.5rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px">Dinner</div>
+          <div style="font-size:0.6rem">100g chicken or tuna</div>
+          <div style="font-size:0.62rem;font-weight:500;color:var(--green);text-align:right">~28g</div>
+        </div>
+        <div style="display:grid;grid-template-columns:60px 1fr 44px;padding:10px 0;gap:10px;align-items:center">
+          <div style="font-size:0.5rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px">Evening</div>
+          <div style="font-size:0.6rem">1–2 glasses milk</div>
+          <div style="font-size:0.62rem;font-weight:500;color:var(--green);text-align:right">~10g</div>
+        </div>
+      </div>
+      <div style="border-top:2px solid var(--text);margin-top:4px;padding-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:0.55rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px">Total</div>
+        <div style="font-family:'Fraunces',serif;font-size:1.3rem;color:var(--green)">~64g</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Sugar Discipline</div></div>
+    <div class="card">
+      <div style="display:flex;gap:14px;align-items:flex-start">
+        <div style="width:3px;background:var(--green);border-radius:99px;align-self:stretch;flex-shrink:0"></div>
+        <div style="font-size:0.58rem;color:var(--sub);line-height:1.85">
+          <strong style="color:var(--text)">Home rule: zero sugar.</strong> No exceptions.<br>
+          <strong style="color:var(--text)">Parties / special occasions:</strong> allowed.<br><br>
+          This is the correct approach. Eliminating sugar from your daily baseline is what matters physiologically. Occasional social exceptions have negligible impact on IGF-1 sensitivity or growth. Sustainability beats perfection.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head"><div class="sec-label">Hydration</div></div>
+    <div class="card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <div class="med-k">Water</div>
+          <div style="font-family:'Fraunces',serif;font-size:1.4rem;color:var(--green)">2L</div>
+          <div style="font-size:0.5rem;color:var(--sub);margin-top:4px">Daily target · on track</div>
+        </div>
+        <div>
+          <div class="med-k">Milk</div>
+          <div style="font-family:'Fraunces',serif;font-size:1.4rem;color:var(--green)">3–5×</div>
+          <div style="font-size:0.5rem;color:var(--sub);margin-top:4px">Glasses daily · calcium solid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── DATA ──
+const proj = [
+  { age:11, year:2023, a:130, b:130, phase:'hist' },
+  { age:12, year:2024, a:134, b:134, phase:'hist' },
+  { age:13, year:2025, a:150, b:150, phase:'now'  },
+  { age:14, year:2026, a:160, b:157, phase:'proj', peak:true },
+  { age:15, year:2027, a:168, b:164, phase:'proj', peak:true },
+  { age:16, year:2028, a:173, b:169, phase:'proj' },
+  { age:17, year:2029, a:175, b:172, phase:'proj' },
+  { age:18, year:2030, a:176, b:173, phase:'proj' },
+  { age:19, year:2031, a:177, b:174, phase:'proj' },
+];
+
+const recorded = [
+  { date:'1 Sep 2023',  cm:130 },
+  { date:'16 Oct 2024', cm:134 },
+  { date:'5 Apr 2025',  cm:140 },
+  { date:'15 May 2025', cm:143 },
+  { date:'26 Aug 2025', cm:146 },
+  { date:'Apr 2026',    cm:153.5, now:true },
+];
+
+const habits = [
+  { name:'Sleep',           score:9,  color:'g', detail:'8–9h nightly' },
+  { name:'Exercise',        score:9,  color:'g', detail:'6–7× / week'  },
+  { name:'Hydration',       score:8,  color:'g', detail:'2L + milk'    },
+  { name:'Sugar avoidance', score:8,  color:'g', detail:'Home = zero'  },
+  { name:'Diet quality',    score:6,  color:'a', detail:'Mostly good'  },
+  { name:'Protein',         score:3,  color:'r', detail:'Occasional'   },
+];
+
+const foods = [
+  { name:'2 large eggs',        amt:'2 eggs',  g:12 },
+  { name:'Chicken breast',      amt:'100g',    g:31 },
+  { name:'Canned tuna',         amt:'100g',    g:26 },
+  { name:'Glass of milk',       amt:'200ml',   g:7  },
+  { name:'Greek yogurt',        amt:'100g',    g:10 },
+  { name:'Cottage cheese',      amt:'100g',    g:11 },
+  { name:'Peanuts',             amt:'30g',     g:8  },
+  { name:'Salmon',              amt:'100g',    g:25 },
+];
+
+const phases = [
+  { time:'Age 11–13', title:'Early puberty', desc:'Hormones begin. Voice starts changing. Hands and feet grow first. Growth rate increases.', state:'done' },
+  { time:'Age 13–14', title:'Acceleration — you are here', desc:'Testosterone rising. Growth rate now ~11 cm/year annualized. Body hair starting. Peak is approaching.', state:'active' },
+  { time:'Age 14–15', title:'Peak Height Velocity', desc:'Fastest growth period. 8–12 cm possible in a single year. Critical window for nutrition and sleep.', state:'future' },
+  { time:'Age 16–17', title:'Deceleration', desc:'Growth continues but slows. 4–6 cm/year typical. Muscle mass increases more noticeably.', state:'future' },
+  { time:'Age 17–19', title:'Final closure', desc:'1–2 cm per year. Growth plates begin to close. Final height is established.', state:'future' },
+];
+
+const bfRanges = [
+  { label:'Very lean / Athletic', range:'8–13%', pct:100, yours:true },
+  { label:'Fit',                  range:'13–18%', pct:75, yours:false },
+  { label:'Average',              range:'18–23%', pct:45, yours:false },
+  { label:'Above average',        range:'23%+',   pct:20, yours:false },
+];
+
+// ── CHART ──
+const MIN=122, MAX=182, RANGE=MAX-MIN;
+const chartEl = document.getElementById('chart');
+const yaxisEl = document.getElementById('yaxis');
+const gridEl  = document.getElementById('gridlines');
+
+// y axis + gridlines
+[130,140,150,160,170,180].forEach(v => {
+  const pct = ((v-MIN)/RANGE*100);
+  const tick = document.createElement('div');
+  tick.className = 'y-tick';
+  tick.style.cssText = `position:absolute;bottom:calc(${pct}% - 6px);right:2px;`;
+  tick.textContent = v;
+  yaxisEl.appendChild(tick);
+
+  const line = document.createElement('div');
+  line.style.cssText = `position:absolute;bottom:${pct}%;left:0;right:0;height:1px;background:var(--line);`;
+  gridEl.appendChild(line);
+});
+
+proj.forEach((d,i) => {
+  const col = document.createElement('div');
+  col.className = 'bcol';
+
+  const inner = document.createElement('div');
+  inner.className = 'binner';
+
+  if (d.phase === 'hist') {
+    const pct = ((d.a-MIN)/RANGE*100);
+    const bar = document.createElement('div');
+    bar.className = 'b b-rec';
+    bar.style.height = pct+'%';
+    setTimeout(() => bar.style.transform='scaleY(1)', 80+i*70);
+    inner.appendChild(bar);
+    const vl = document.createElement('div');
+    vl.className = 'b-top';
+    vl.textContent = d.a;
+    col.appendChild(vl);
+  } else if (d.phase === 'now') {
+    const pct = ((d.a-MIN)/RANGE*100);
+    const bar = document.createElement('div');
+    bar.className = 'b b-now';
+    bar.style.height = pct+'%';
+    setTimeout(() => bar.style.transform='scaleY(1)', 80+i*70);
+    inner.appendChild(bar);
+    const vl = document.createElement('div');
+    vl.className = 'b-top c-now';
+    vl.textContent = '153.5';
+    col.appendChild(vl);
+  } else {
+    const pctA = ((d.a-MIN)/RANGE*100);
+    const pctB = ((d.b-MIN)/RANGE*100);
+    const bA = document.createElement('div');
+    bA.className = 'b b-a';
+    bA.style.height = pctA+'%';
+    setTimeout(() => bA.style.transform='scaleY(1)', 80+i*70);
+    const bB = document.createElement('div');
+    bB.className = 'b b-b';
+    bB.style.height = pctB+'%';
+    setTimeout(() => bB.style.transform='scaleY(1)', 80+i*70);
+    inner.appendChild(bA);
+    inner.appendChild(bB);
+  }
+
+  const age = document.createElement('div');
+  age.className = `b-bot ${d.phase==='now'?'c-now':d.peak?'c-peak':''}`;
+  age.textContent = d.age;
+  col.appendChild(inner);
+  col.appendChild(age);
+  chartEl.appendChild(col);
+});
+
+// ── HABITS ──
+function renderHabits(el) {
+  habits.forEach(h => {
+    const row = document.createElement('div');
+    row.className = 'h-row';
+    row.innerHTML = `
+      <div class="h-name">${h.name}</div>
+      <div class="h-track"><div class="h-fill hf-${h.color}" style="width:${h.score*10}%"></div></div>
+      <div class="h-score c-${h.color}">${h.detail}</div>
+    `;
+    el.appendChild(row);
+  });
+}
+renderHabits(document.getElementById('habit-overview'));
+
+// ── TIMELINE ──
+const tlEl = document.getElementById('timeline');
+recorded.forEach((r,i) => {
+  const prev = i>0 ? recorded[i-1] : null;
+  const gain = prev ? `+${(r.cm-prev.cm).toFixed(1)}` : null;
+  const pct = Math.round(r.cm/155*100);
+  const row = document.createElement('div');
+  row.className = 'tl-row';
+  row.innerHTML = `
+    <div class="tl-dot ${r.now?'is-now':'is-rec'}"></div>
+    <div class="tl-date">${r.date}</div>
+    <div class="tl-bar-wrap"><div class="tl-bar-fill ${r.now?'now-fill':''}" style="width:${pct}%"></div></div>
+    <div class="tl-cm">${r.cm} cm</div>
+    <div class="tl-gain">${gain||''}</div>
+  `;
+  tlEl.appendChild(row);
+});
+
+// ── PROJ TABLE ──
+const ptEl = document.getElementById('proj-table');
+proj.forEach((d,i) => {
+  const pct = Math.round(d.a/177*100);
+  const row = document.createElement('div');
+  row.className = `pt-row ${d.phase==='now'?'now-r':d.peak?'peak-r':''}`;
+  const badge = d.phase==='now'?'<span class="badge badge-now">now</span>':d.peak?'<span class="badge badge-peak">peak</span>':'';
+  const bVal = d.phase==='hist'?'—':d.phase==='now'?'—':`${d.b}`;
+  const fc = d.phase==='hist'?'pf-rec':d.phase==='now'?'pf-now':'pf-fut';
+  row.innerHTML = `
+    <div class="pt-age">${d.age}${badge}</div>
+    <div class="pt-year">${d.year}</div>
+    <div class="pt-prog"><div class="prog-t"><div class="prog-f ${fc}" style="width:${pct}%"></div></div></div>
+    <div class="pt-a">${d.a} cm</div>
+    <div class="pt-b">${bVal}</div>
+  `;
+  ptEl.appendChild(row);
+});
+
+// ── PHASES ──
+const phEl = document.getElementById('phases');
+phases.forEach((p,i) => {
+  const row = document.createElement('div');
+  row.className = `phase-row ${p.state==='active'?'active-phase':p.state==='done'?'done-phase':''}`;
+  row.innerHTML = `
+    <div class="phase-time">${p.time}</div>
+    <div class="phase-line-wrap">
+      <div class="phase-dot ${p.state}"></div>
+      ${i<phases.length-1?'<div class="phase-connector"></div>':''}
+    </div>
+    <div class="phase-content">
+      <div class="phase-title">${p.title}</div>
+      <div class="phase-desc">${p.desc}</div>
+    </div>
+  `;
+  phEl.appendChild(row);
+});
+
+// ── BF BARS ──
+const bfEl = document.getElementById('bf-bars');
+bfRanges.forEach(b => {
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;';
+  row.innerHTML = `
+    <div style="font-size:0.52rem;color:${b.yours?'var(--green)':'var(--sub)'};${b.yours?'font-weight:500':''}">
+      ${b.yours?'▶ ':''}${b.label}
+    </div>
+    <div style="height:5px;background:var(--line);border-radius:99px;overflow:hidden">
+      <div style="height:100%;width:${b.pct}%;background:${b.yours?'var(--green)':'var(--border)'};border-radius:99px"></div>
+    </div>
+    <div style="font-size:0.55rem;color:${b.yours?'var(--green)':'var(--sub)'};text-align:right">${b.range}</div>
+  `;
+  bfEl.appendChild(row);
+});
+
+// ── FOOD LIST ──
+const foodEl = document.getElementById('food-list');
+foods.forEach(f => {
+  const row = document.createElement('div');
+  row.className = 'food-row';
+  row.innerHTML = `
+    <div class="food-name">${f.name}</div>
+    <div class="food-amt">${f.amt}</div>
+    <div class="food-g">${f.g}g</div>
+  `;
+  foodEl.appendChild(row);
+});
+
+// ── NAV ──
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
